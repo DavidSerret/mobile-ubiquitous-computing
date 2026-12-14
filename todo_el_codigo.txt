@@ -1,0 +1,1964 @@
+﻿===== example.dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('my first app'),
+          backgroundColor: Colors.green,
+        ),
+        body: const Center(
+          child: Text(
+            'Hello Flutter',
+            style: TextStyle(fontSize: 25),
+          ),
+        ),
+      ),
+    );
+  }
+}
+===== act.dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const DiscoveryApp());
+}
+
+class DiscoveryApp extends StatelessWidget {
+  const DiscoveryApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: const DiscoveryPage(),
+    );
+  }
+}
+
+class DiscoveryPage extends StatefulWidget {
+  const DiscoveryPage({super.key});
+
+  @override
+  State<DiscoveryPage> createState() => _DiscoveryPageState();
+}
+
+class _DiscoveryPageState extends State<DiscoveryPage> {
+  int taps = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Flutter Discovery'),
+        // CHANGE 2a: teal -> indigo. A darker colour keeps the white title readable.
+        backgroundColor: Colors.indigo,
+        foregroundColor: Colors.white,
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(
+              // CHANGE 2b: school -> rocket_launch, to represent starting something new.
+              Icons.rocket_launch,
+              size: 72,
+              // CHANGE 2c: icon colour matches the new AppBar colour for consistency.
+              color: Colors.indigo,
+            ),
+            // CHANGE 3: gap 16 -> 32. More space separates the icon from the
+            // greeting, so the screen reads in two clear blocks.
+            const SizedBox(height: 32),
+            const Text(
+              // CHANGE 1: greeting replaced with our group name.
+              'Hello from David & Mai!',
+              style: TextStyle(fontSize: 24),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Button taps: $taps',
+              style: const TextStyle(fontSize: 20),
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  // STRETCH: each tap adds 2 instead of 1 (0, 2, 4, 6...).
+                  taps = taps + 2;
+                });
+              },
+              child: const Text('Tap me'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+===== act1.dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: AppBar(
+          title: const Text('My First App'),
+          backgroundColor: Colors.blue,
+          foregroundColor: Colors.white,
+          centerTitle: false,
+        ),
+        body: const Center(
+          child: Text(
+            'Hello Flutter!',
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: 25,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+===== act2.dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: AppBar(
+          title: const Text('My Profile'),
+          backgroundColor: Colors.blue,
+          foregroundColor: Colors.white,
+          centerTitle: false,
+        ),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const CircleAvatar(
+                  radius: 50,
+                  backgroundColor: Colors.blue,
+                  child: Icon(Icons.person, size: 60, color: Colors.white),
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'Adib Baihaqi',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                    ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Software Engineering',
+                  style: TextStyle(fontSize: 18, color: Colors.grey),
+                ),
+                const SizedBox(height: 20),
+                Container(
+                  padding: const EdgeInsets.all(20),
+                  color: Colors.blue.shade50,
+                  child: const Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.badge),
+                          SizedBox(width: 15),
+                          Text('Student ID: 123456'),
+                        ],
+                      ),
+                      SizedBox(height: 15),
+                      Row(
+                        children: [
+                          Icon(Icons.directions_run),
+                          SizedBox(width: 15),
+                          Text('Hobby: Running'),
+                        ],
+                      ),
+                      SizedBox(height: 15),
+                      Row(
+                        children: [
+                          Icon(Icons.location_on),
+                          SizedBox(width: 15),
+                          Text('Location: Kuala Lumpur'),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+===== widget.dart
+// =====================================================================
+// PART 2 / Flutter Layout & Styling
+// Objetivo: organizar widgets en vertical (Column) y horizontal (Row),
+// controlar espacios con Padding y SizedBox, y dar estilo a un avatar,
+// textos y una caja redondeada con información.
+// =====================================================================
+
+// Librería Material: da todos los widgets visuales y la clase Colors.
+import 'package:flutter/material.dart';
+
+// Punto de entrada de la app.
+void main() {
+  // Monta MyApp como widget raíz. const porque nunca cambia.
+  runApp(const MyApp());
+}
+
+// Widget raíz. StatelessWidget porque el perfil es fijo: no hay datos
+// que cambien mientras la app está abierta.
+class MyApp extends StatelessWidget {
+  // Constructor const con la key opcional heredada.
+  const MyApp({super.key});
+
+  // Reescribimos build(), heredado de StatelessWidget.
+  @override
+  Widget build(BuildContext context) {
+    // build() devuelve el árbol de widgets que Flutter dibuja.
+    return MaterialApp(
+      // Quita la etiqueta "DEBUG".
+      debugShowCheckedModeBanner: false,
+
+      // Pantalla principal con estructura Scaffold.
+      home: Scaffold(
+        // Barra superior.
+        appBar: AppBar(
+          title: const Text('My Profile'), // Título de la barra.
+          backgroundColor: Colors.blue, // Fondo azul.
+          // foregroundColor colorea el contenido de la barra (título e
+          // iconos). Blanco para que contraste bien con el azul.
+          foregroundColor: Colors.white,
+        ),
+
+        // Center centra todo el bloque del perfil en la pantalla.
+        // Aquí no es const porque dentro hay un Container con
+        // BoxDecoration, que no se puede crear como constante.
+        body: Center(
+          // Padding añade margen interior alrededor de su hijo, para que
+          // el contenido no toque los bordes de la pantalla.
+          child: Padding(
+            // EdgeInsets.all(20): 20 píxeles lógicos en los cuatro lados.
+            padding: const EdgeInsets.all(20),
+
+            // COLUMN EXTERIOR: coloca sus hijos uno debajo de otro
+            // (avatar, nombre, carrera, caja de información).
+            child: Column(
+              // Centra los hijos en el eje principal de la Column, que es
+              // el vertical. En una Row el eje principal sería el horizontal.
+              mainAxisAlignment: MainAxisAlignment.center,
+
+              // Lista de hijos de la Column exterior. Es children (plural)
+              // porque Column puede tener muchos hijos, a diferencia de
+              // Center o Padding, que solo tienen un child.
+              children: [
+                // CircleAvatar: círculo típico para fotos de perfil.
+                const CircleAvatar(
+                  radius: 45, // Radio de 45, o sea, 90 de diámetro.
+                  backgroundColor: Colors.blue, // Fondo del círculo.
+                  // Icono dentro del círculo, en lugar de una foto.
+                  child: Icon(
+                    Icons.person, // Icono de persona (iconos de Material).
+                    size: 55, // Tamaño del icono.
+                    color: Colors.white, // Blanco para contrastar.
+                  ),
+                ),
+
+                // SizedBox vacía usada como separador. height porque en una
+                // Column los elementos van en vertical: el hueco es vertical.
+                const SizedBox(height: 20),
+
+                // Nombre del perfil.
+                const Text(
+                  'Adib Baihaqi',
+                  style: TextStyle(
+                    fontSize: 26, // Grande: es el dato más importante.
+                    fontWeight: FontWeight.bold, // Negrita para destacar.
+                    color: Colors.black,
+                  ),
+                ),
+
+                // Hueco pequeño: nombre y carrera van juntos visualmente.
+                const SizedBox(height: 8),
+
+                // Carrera: más pequeña y en gris porque es información
+                // secundaria (jerarquía visual).
+                const Text(
+                  'Software Engineering',
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.grey,
+                  ),
+                ),
+
+                // Hueco grande para separar la cabecera de la caja de datos.
+                const SizedBox(height: 30),
+
+                // Container: caja que permite dar tamaño, relleno, color y
+                // forma a su contenido.
+                Container(
+                  // double.infinity: ocupa todo el ancho disponible.
+                  width: double.infinity,
+                  // Relleno interior para que los datos no toquen el borde.
+                  padding: const EdgeInsets.all(20),
+
+                  // BoxDecoration define el aspecto de la caja.
+                  decoration: BoxDecoration(
+                    // Azul muy claro. shade50 es el tono más suave de la
+                    // paleta azul de Material.
+                    color: Colors.blue.shade50,
+                    // Esquinas redondeadas con radio 15.
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+
+                  // COLUMN INTERIOR: apila las filas de información.
+                  // Es const porque todo lo que contiene es fijo.
+                  child: const Column(
+                    // Lista de hijos de la Column interior: las filas
+                    // y los huecos entre ellas.
+                    children: [
+                      // ROW: coloca sus hijos uno al lado del otro.
+                      Row(
+                        // Cada Row tiene su PROPIA lista children porque
+                        // agrupa su icono y su texto en una sola línea.
+                        children: [
+                          Icon(
+                            Icons.school, // Icono de graduación.
+                            color: Colors.blue,
+                          ),
+                          // width porque en una Row el hueco es horizontal
+                          // (separa el icono del texto a su derecha).
+                          SizedBox(width: 15),
+                          Text('Student ID: 123456'),
+                        ],
+                      ),
+
+                      // Hueco vertical entre filas (estamos en una Column).
+                      SizedBox(height: 20),
+
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.favorite, // Corazón: algo que te gusta.
+                            color: Colors.blue,
+                          ),
+                          SizedBox(width: 15),
+                          Text('Hobby: Running'),
+                        ],
+                      ),
+
+                      SizedBox(height: 20),
+
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.location_on, // Chincheta de mapa.
+                            color: Colors.blue,
+                          ),
+                          SizedBox(width: 15),
+                          Text('Location: Kuala Lumpur'),
+                        ],
+                      ),
+                    ], // Fin de los hijos de la Column interior.
+                  ),
+                ),
+              ], // Fin de los hijos de la Column exterior.
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// =====================================================================
+// CÓMO EJECUTARLO EN FORMATO MÓVIL DESDE VS CODE
+// 1. Guarda: Ctrl + S.
+// 2. Abajo a la derecha (barra azul) elige "Pixel 8 (mobile emulator)",
+//    o Ctrl + Shift + P > "Flutter: Select Device".
+// 3. F5 para ejecutar. Pon el emulador al lado: Win + Flecha derecha.
+// 4. Cambios: Ctrl + S (hot reload). Si no cambia: Ctrl + Shift + F5.
+// 5. Parar: Shift + F5.
+// Opción ligera: "Chrome (web)" y en Chrome F12 + Ctrl + Shift + M.
+// =====================================================================
+===== layout.dart
+// =====================================================================
+// PART 1 / Flutter Widget Structure
+// Objetivo: entender main(), runApp(), MaterialApp, Scaffold y AppBar,
+// y mostrar un texto con estilo en el centro de la pantalla.
+// =====================================================================
+
+// Importa la librería Material de Flutter. Sin ella no existirían
+// widgets como MaterialApp, Scaffold, AppBar, Text ni la clase Colors.
+import 'package:flutter/material.dart';
+
+// main() es el punto de entrada: lo primero que ejecuta Dart al arrancar.
+void main() {
+  // runApp() recibe el widget raíz y lo monta en la pantalla.
+  // const: MyApp nunca cambia, así que Flutter puede crearlo una sola
+  // vez y reutilizarlo (más eficiente).
+  runApp(const MyApp());
+}
+
+// MyApp es el widget raíz. Hereda de StatelessWidget porque esta pantalla
+// no tiene datos que cambien con el tiempo (no tiene estado).
+class MyApp extends StatelessWidget {
+  // Constructor. {super.key} pasa la "key" opcional a la clase padre;
+  // Flutter usa las keys para identificar widgets al reconstruir.
+  // Es const para poder crear MyApp como constante en main().
+  const MyApp({super.key});
+
+  // @override: estamos reescribiendo un método heredado de StatelessWidget.
+  // Si escribimos mal el nombre del método, el compilador nos avisa.
+  @override
+  // build() describe la interfaz: devuelve el árbol de widgets a dibujar.
+  // context indica dónde está este widget dentro del árbol (tema, tamaño...).
+  Widget build(BuildContext context) {
+    // MaterialApp configura toda la app con el estilo Material Design
+    // (tema, navegación, textos...). Es la raíz visual de la app.
+    return MaterialApp(
+      // Oculta la etiqueta roja "DEBUG" de la esquina superior derecha.
+      debugShowCheckedModeBanner: false,
+
+      // home: la primera pantalla que se muestra.
+      // Scaffold da la estructura típica de una pantalla: barra superior,
+      // cuerpo, botón flotante, menú lateral...
+      home: Scaffold(
+        // appBar: la barra de arriba.
+        appBar: AppBar(
+          // Título de la barra. const porque el texto no cambia nunca.
+          title: const Text('My First App'),
+          // Color de fondo de la barra.
+          backgroundColor: Colors.blue,
+        ),
+
+        // body: el contenido principal, debajo del AppBar.
+        // Center coloca a su hijo en el centro (horizontal y vertical).
+        // const porque todo lo que hay dentro es fijo.
+        body: const Center(
+          // Center solo admite UN hijo, por eso es child y no children.
+          child: Text(
+            'Hello Flutter!', // El texto que se muestra.
+            // TextStyle define la apariencia del texto.
+            style: TextStyle(
+              // Tamaño en píxeles lógicos: se adaptan a la densidad de
+              // cada pantalla, así se ve igual en móviles distintos.
+              fontSize: 25,
+              color: Colors.black, // Color del texto.
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// =====================================================================
+// CÓMO EJECUTARLO EN FORMATO MÓVIL DESDE VS CODE
+// 1. Guarda el archivo: Ctrl + S.
+// 2. Abajo a la derecha, en la barra azul, pulsa el nombre del dispositivo
+//    (o Ctrl + Shift + P > "Flutter: Select Device") y elige
+//    "Pixel 8 (mobile emulator)". Si está apagado, VS Code lo arranca.
+// 3. Pulsa F5 (o Run > Start Debugging). La app se abre en el emulador.
+// 4. Pon la ventana del emulador al lado de VS Code: Win + Flecha derecha.
+// 5. Cada cambio: guarda con Ctrl + S y se aplica solo (hot reload).
+//    Si algo no se actualiza, reinicia con Ctrl + Shift + F5 (hot restart).
+// 6. Para parar: Shift + F5.
+// Opción ligera si el portátil va lento: elige "Chrome (web)" en el paso 2,
+// y en Chrome pulsa F12 y luego Ctrl + Shift + M para ver la app con
+// tamaño de móvil (elige "Pixel 7" arriba).
+// Por terminal: "flutter emulators launch Pixel_8" y luego "flutter run".
+// =====================================================================
+===== act3.dart
+import 'package:flutter/material.dart';
+
+// Accent colour: amber 700
+const Color accent = Color(0xFFFFA000);
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('My Profile'),
+          backgroundColor: Colors.blue,
+          foregroundColor: Colors.white,
+        ),
+        body: Center(
+          // Scrollable body
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // Amber ring around the avatar
+                  const CircleAvatar(
+                    radius: 49,
+                    backgroundColor: accent,
+                    child: CircleAvatar(
+                      radius: 45,
+                      backgroundColor: Colors.blue,
+                      child: Icon(
+                        Icons.person,
+                        size: 55,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  const Text(
+                    'David M. Serret', // Name
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Software Engineering Student', // Subtitle
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.grey,
+                    ),
+                  ),
+                  const SizedBox(height: 30),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: Colors.blue.shade50,
+                      borderRadius: BorderRadius.circular(15),
+                      // Soft shadow
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 8,
+                          offset: Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: const Column(
+                      children: [
+                        Row(
+                          children: [
+                            Icon(Icons.school, color: Colors.blue),
+                            SizedBox(width: 15),
+                            Text('Student ID: 52200126001'), // Student ID
+                          ],
+                        ),
+                        SizedBox(height: 20),
+                        Row(
+                          children: [
+                            Icon(Icons.favorite, color: Colors.blue),
+                            SizedBox(width: 15),
+                            Text('Hobby: Gym'), // Hobby
+                          ],
+                        ),
+                        SizedBox(height: 20),
+                        Row(
+                          children: [
+                            Icon(Icons.location_on, color: Colors.blue),
+                            SizedBox(width: 15),
+                            Text('Location: Kuala Lumpur'),
+                          ],
+                        ),
+                        SizedBox(height: 20),
+                        // New row 1: University
+                        Row(
+                          children: [
+                            Icon(Icons.account_balance, color: accent),
+                            SizedBox(width: 15),
+                            Text('University: SDU → UniKL MIIT'),
+                          ],
+                        ),
+                        SizedBox(height: 20),
+                        // New row 2: Languages
+                        Row(
+                          children: [
+                            Icon(Icons.translate, color: accent),
+                            SizedBox(width: 15),
+                            Text('Languages: Spanish, Catalan, English'),
+                          ],
+                        ),
+                        SizedBox(height: 20),
+                        // New row 3: Favourite subject
+                        Row(
+                          children: [
+                            Icon(Icons.menu_book, color: accent),
+                            SizedBox(width: 15),
+                            Text('Favourite subject: Physics'),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+===== act4.dart
+import 'package:flutter/material.dart'; // Import Material widgets
+
+void main() {
+  runApp(const MyApp()); // Start the application
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key}); // Constructor
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false, // Hide DEBUG banner
+
+      home: Builder(                //create new buildcontext
+        builder: (context) {        //receive new context to access scaffold messenger
+          return Scaffold(
+            appBar: AppBar(
+              title: const Text('My Profile'),
+              backgroundColor: Colors.blue,
+              foregroundColor: Colors.white,
+            ),
+
+            body: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+
+                child: Column(
+                  children: [
+                    const CircleAvatar(
+                      radius: 45,
+                      backgroundColor: Colors.blue,
+                      child: Icon(
+                        Icons.person,
+                        size: 55,
+                        color: Colors.white,
+                      ),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    const Text(
+                      'Adib Baihaqi',
+                      style: TextStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    const Text(
+                      'Software Engineering',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.grey,
+                      ),
+                    ),
+
+                    const SizedBox(height: 30),
+
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: Colors.blue.shade50,
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: const Column(
+                        children: [
+                          Row(
+                            children: [
+                              Icon(Icons.school, color: Colors.blue),
+                              SizedBox(width: 15),
+                              Text('Student ID: 123456'),
+                            ],
+                          ),
+
+                          SizedBox(height: 20),
+
+                          Row(
+                            children: [
+                              Icon(Icons.favorite, color: Colors.blue),
+                              SizedBox(width: 15),
+                              Text('Hobby: Running'),
+                            ],
+                          ),
+
+                          SizedBox(height: 20),
+
+                          Row(
+                            children: [
+                              Icon(Icons.location_on, color: Colors.blue),
+                              SizedBox(width: 15),
+                              Text('Location: Kuala Lumpur'),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 25),
+
+                    // NEW: ElevatedButton
+                    ElevatedButton(
+                      child: const Text('Contact Me'),
+
+                      onPressed: () {       // thing to execute when button is click
+                        ScaffoldMessenger.of(context).showSnackBar(    //mini popup
+                          const SnackBar(
+                            content: Text('Contact button clicked!'),
+                          ),
+                        );
+                      },
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    // NEW: OutlinedButton
+                    OutlinedButton(
+                      child: const Text('View Details'),
+
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Viewing profile details'),
+                          ),
+                        );
+                      },
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    // NEW: TextButton
+                    TextButton(
+                      child: const Text('Learn More'),
+
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('TextButton clicked'),
+                          ),
+                        );
+                      },
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    // NEW: IconButton
+                    IconButton(
+                      icon: const Icon(
+                        Icons.favorite,
+                        color: Colors.red,
+                      ),
+
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Favourite clicked!'),
+                          ),
+                        );
+                      },
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    // NEW: AlertDialog button
+                    ElevatedButton(
+                      child: const Text('Open Dialog'),
+
+                      onPressed: () {
+                        showDialog(       //pop up dialog
+                          context: context,
+                          builder: (dialogContext) {
+                            return AlertDialog(
+                              title: const Text('Confirmation'),
+                              content: const Text(
+                                'Do you want to contact this profile?',
+                              ),
+                              actions: [
+                                TextButton(
+                                  child: const Text('Cancel'),
+
+                                  onPressed: () {
+                                    Navigator.pop(dialogContext);           //close pop up
+                                  },
+                                ),
+                                ElevatedButton(
+                                  child: const Text('Confirm'),
+
+                                  onPressed: () {
+                                    Navigator.pop(dialogContext);
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text('Contact confirmed!'),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ],
+                            );
+                          },
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            // NEW: FloatingActionButton
+            floatingActionButton: FloatingActionButton(
+              child: const Icon(Icons.add),
+
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Add button clicked!'),
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+===== act5.dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp()); 
+}
+
+
+class MyApp extends StatefulWidget {              //create class for statefull widget
+  const MyApp({super.key}); // Constructor
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}                                                       //for statefull widget
+
+class _MyAppState extends State<MyApp> {          //class for ui and logic
+  int quantity = 1; // Initial quantity
+  double price = 25.00; // Price per item
+
+  @override
+  Widget build(BuildContext context) {       
+    return MaterialApp(
+      debugShowCheckedModeBanner: false, 
+      home: Scaffold(
+        appBar: AppBar( 
+          title: const Text('Mini Shopping Cart'),
+          backgroundColor: Colors.blue,
+          foregroundColor: Colors.white,
+        ),
+
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+
+              // Product information
+              const Icon(Icons.coffee, size: 80, color: Colors.brown),
+              const Text('Coffee Mug', style: TextStyle(fontSize: 24)),
+              Text('RM ${price.toStringAsFixed(2)} / unit'),      ////change number to string with 2 decimal place //need string to display
+
+              const SizedBox(height: 30),
+
+              // Quantity buttons
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.remove_circle, color: Colors.red),
+                    onPressed: () {
+                      if (quantity > 0) {
+                        setState(() {   //"State represents the current data or condition of a widget data can change based on user interactions
+                          quantity--;   
+                        });
+                      }
+                    },
+                  ),
+
+                  Text('$quantity', style: const TextStyle(fontSize: 24)),  //string interpolation
+
+                  IconButton(
+                    icon: const Icon(Icons.add_circle, color: Colors.green),
+                    onPressed: () {
+                      setState(() {
+                        quantity++;
+                      });
+                    },
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 20),
+
+              // Calculate total price
+              Text(
+                'Total: RM ${(quantity * price).toStringAsFixed(2)}',
+                style: const TextStyle(fontSize: 22)),
+              
+              const SizedBox(height: 20),
+
+              // Checkout button (with Builder fix)
+              Builder(
+                builder: (pageContext) {
+                  return ElevatedButton(
+                    onPressed: quantity == 0
+                        ? null
+                        : () {
+                            showDialog(
+                              context: pageContext,
+                              builder: (dialogContext) {
+                                return AlertDialog(
+                                  title: const Text('Order Successful!'),
+                                  content: Text(
+                                    'Quantity: $quantity\n'
+                                    'Total: RM ${(quantity * price).toStringAsFixed(2)}',
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      child: const Text('OK'),
+                                      onPressed: () {
+                                        Navigator.pop(dialogContext);
+                                        setState(() {
+                                          quantity = 0;
+                                        });
+                                      },
+                                    ),
+                                  ],
+                                );
+                              },
+                            );
+                          },
+                    child: const Text('Checkout'),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+===== attendance.dart
+import 'package:flutter/material.dart';
+
+// Colours from the Figma design
+const Color kBackground = Color(0xFFEDF3EF);
+const Color kDarkGreen = Color(0xFF173D2C);
+const Color kTitle = Color(0xFF102C20);
+const Color kMuted = Color(0xFF6A7D73);
+const Color kSoftGreen = Color(0xFFC8EBD5);
+const Color kResetRed = Color(0xFF7B3930);
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Student Attendance Tracker',
+      theme: ThemeData(
+        colorSchemeSeed: kDarkGreen,
+        scaffoldBackgroundColor: kBackground,
+      ),
+      home: const AttendancePage(),
+    );
+  }
+}
+
+class AttendancePage extends StatefulWidget {
+  const AttendancePage({super.key});
+
+  @override
+  State<AttendancePage> createState() => _AttendancePageState();
+}
+
+class _AttendancePageState extends State<AttendancePage> {
+  // State: two separate counters, both start at 0
+  int presentCount = 0;
+  int absentCount = 0;
+
+  // Total is always the sum of both counts
+  int get totalStudents => presentCount + absentCount;
+
+  void _increasePresent() {
+    setState(() {
+      presentCount++;
+    });
+  }
+
+  void _decreasePresent() {
+    setState(() {
+      if (presentCount > 0) {
+        presentCount--; // never below 0
+      }
+    });
+  }
+
+  void _increaseAbsent() {
+    setState(() {
+      absentCount++;
+    });
+  }
+
+  void _decreaseAbsent() {
+    setState(() {
+      if (absentCount > 0) {
+        absentCount--; // never below 0
+      }
+    });
+  }
+
+  void _resetAttendance() {
+    setState(() {
+      presentCount = 0;
+      absentCount = 0;
+    });
+  }
+
+  // Today's date, e.g. "Friday, 20 November"
+  String _todayLabel() {
+    const days = [
+      'Monday', 'Tuesday', 'Wednesday', 'Thursday',
+      'Friday', 'Saturday', 'Sunday',
+    ];
+    const months = [
+      'January', 'February', 'March', 'April', 'May', 'June', 'July',
+      'August', 'September', 'October', 'November', 'December',
+    ];
+    final DateTime now = DateTime.now();
+    return '${days[now.weekday - 1]}, ${now.day} ${months[now.month - 1]}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        automaticallyImplyLeading: false,
+        toolbarHeight: 104,
+        titleSpacing: 20,
+        title: Align(
+          alignment: Alignment.center,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 440),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _brandMark(),
+                const SizedBox(width: 14),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'TODAY’S CLASS',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1.2,
+                          color: kMuted,
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        'Student Attendance\nTracker', // AppBar title
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                          height: 1.05,
+                          letterSpacing: -1.2,
+                          color: kTitle,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      body: Stack(
+        children: [
+          // Soft background circles
+          Positioned(
+            top: -180,
+            right: -120,
+            child: _blob(360, const Color(0x6BAFD7BE)),
+          ),
+          Positioned(
+            bottom: -160,
+            left: -130,
+            child: _blob(280, const Color(0x80C5E0CF)),
+          ),
+
+          SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 440), // responsive width
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // Section title and date
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 2),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Text(
+                              'Attendance',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF1B3026),
+                              ),
+                            ),
+                            Text(
+                              _todayLabel(),
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                                color: Color(0xFF64776D),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+
+                      // Present section
+                      _counterCard(
+                        isPresent: true,
+                        label: 'Present',
+                        helper: 'Students in class',
+                        value: presentCount,
+                        onDecrease: _decreasePresent,
+                        onIncrease: _increasePresent,
+                      ),
+                      const SizedBox(height: 12),
+
+                      // Absent section
+                      _counterCard(
+                        isPresent: false,
+                        label: 'Absent',
+                        helper: 'Students missing',
+                        value: absentCount,
+                        onDecrease: _decreaseAbsent,
+                        onIncrease: _increaseAbsent,
+                      ),
+                      const SizedBox(height: 12),
+
+                      _totalCard(),
+                      const SizedBox(height: 18),
+
+                      // View Summary button
+                      SizedBox(
+                        height: 52,
+                        child: ElevatedButton(
+                          onPressed: _showSummary,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: kSoftGreen,
+                            foregroundColor: const Color(0xFF133424),
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                          ),
+                          child: const Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                'View summary',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              SizedBox(width: 10),
+                              Text('→', style: TextStyle(fontSize: 20)),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+
+                      // Reset Attendance button
+                      SizedBox(
+                        height: 44,
+                        child: TextButton(
+                          onPressed: _resetAttendance,
+                          style: TextButton.styleFrom(
+                            foregroundColor: kResetRed,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                          ),
+                          child: const Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text('↻', style: TextStyle(fontSize: 18)),
+                              SizedBox(width: 8),
+                              Text(
+                                'Reset attendance',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Logo with three bars
+  Widget _brandMark() {
+    return Container(
+      width: 44,
+      height: 44,
+      padding: const EdgeInsets.only(bottom: 11),
+      decoration: BoxDecoration(
+        color: const Color(0xFF163E2C),
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x33163E2C),
+            blurRadius: 18,
+            offset: Offset(0, 7),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          _bar(8),
+          const SizedBox(width: 3),
+          _bar(14),
+          const SizedBox(width: 3),
+          _bar(20),
+        ],
+      ),
+    );
+  }
+
+  Widget _bar(double height) {
+    return Container(
+      width: 4,
+      height: height,
+      decoration: BoxDecoration(
+        color: const Color(0xFFC7EAD3),
+        borderRadius: BorderRadius.circular(3),
+      ),
+    );
+  }
+
+  Widget _blob(double size, Color color) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+    );
+  }
+
+  // Present / Absent card
+  Widget _counterCard({
+    required bool isPresent,
+    required String label,
+    required String helper,
+    required int value,
+    required VoidCallback onDecrease,
+    required VoidCallback onIncrease,
+  }) {
+    final Color markColor =
+        isPresent ? const Color(0xFF12633D) : const Color(0xFF9C4938);
+    final Color markBackground =
+        isPresent ? const Color(0xFFDCF3E5) : const Color(0xFFFAE9E4);
+    final Color valueColor =
+        isPresent ? const Color(0xFF173526) : const Color(0xFF6F3930);
+
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: const Color(0xE6FFFFFF),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: const Color(0x171D4532)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0F264133),
+            blurRadius: 28,
+            offset: Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          // Heading: status mark, label and helper text
+          Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: markBackground,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Text(
+                  isPresent ? '✓' : '–',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: markColor,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 11),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF172A21),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    helper,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: Color(0xFF84928B),
+                    ),
+                  ),
+                ],
+              ),
+              const Spacer(),
+              // Current count
+              Text(
+                '$value',
+                style: TextStyle(
+                  fontSize: 38,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: -1.5,
+                  color: valueColor,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+
+          // Controls: "- Present" and "+ Present" buttons
+          Row(
+            children: [
+              Expanded(
+                child: _counterButton(
+                  text: '- $label',
+                  isPresent: isPresent,
+                  muted: value == 0, // looks inactive at 0, still pressable
+                  onPressed: onDecrease,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _counterButton(
+                  text: '+ $label',
+                  isPresent: isPresent,
+                  muted: false,
+                  onPressed: onIncrease,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Labelled + / - button
+  Widget _counterButton({
+    required String text,
+    required bool isPresent,
+    required bool muted,
+    required VoidCallback onPressed,
+  }) {
+    Color background;
+    Color foreground;
+    if (muted) {
+      background = const Color(0xFFEEF2EF);
+      foreground = const Color(0xFFAEBBB4);
+    } else if (isPresent) {
+      background = const Color(0xFF214B38);
+      foreground = Colors.white;
+    } else {
+      background = const Color(0xFFF2D8D0);
+      foreground = const Color(0xFF713C31);
+    }
+
+    return SizedBox(
+      height: 48,
+      child: ElevatedButton(
+        onPressed: onPressed,
+        style: ElevatedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          elevation: (isPresent && !muted) ? 3 : 0,
+          shadowColor: const Color(0x4D1C402F),
+          backgroundColor: background,
+          foregroundColor: foreground,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+        child: Text(
+          text,
+          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+        ),
+      ),
+    );
+  }
+
+  // Dark Total Students card
+  Widget _totalCard() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 17),
+      decoration: BoxDecoration(
+        color: kDarkGreen,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x29163D2C),
+            blurRadius: 26,
+            offset: Offset(0, 12),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Total students',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              SizedBox(height: 2),
+              Text(
+                'Recorded today',
+                style: TextStyle(fontSize: 10, color: Color(0xFFB8D0C2)),
+              ),
+            ],
+          ),
+          Text(
+            '$totalStudents', // Present + Absent
+            style: const TextStyle(
+              fontSize: 32,
+              fontWeight: FontWeight.bold,
+              letterSpacing: -1.2,
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Summary dialog
+  void _showSummary() {
+    showDialog(
+      context: context,
+      barrierColor: const Color(0x850C1E16),
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: Colors.white,
+          surfaceTintColor: Colors.transparent,
+          insetPadding: const EdgeInsets.all(18),
+          contentPadding: const EdgeInsets.all(26),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(26),
+          ),
+          content: SizedBox(
+            width: 340,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1E5A3C),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Text(
+                    '✓',
+                    style: TextStyle(
+                      fontSize: 21,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'ATTENDANCE RECORDED',
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.2,
+                    color: Color(0xFF48805F),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Attendance Summary',
+                  style: TextStyle(
+                    fontSize: 25,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: -1,
+                    color: Color(0xFF17281F),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Here’s the class attendance at a glance.',
+                  style: TextStyle(fontSize: 13, color: Color(0xFF77857D)),
+                ),
+                const SizedBox(height: 21),
+
+                // Summary values
+                Container(
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: const Color(0xFFE7EDE9)),
+                    borderRadius: BorderRadius.circular(17),
+                  ),
+                  child: Column(
+                    children: [
+                      _summaryRow('Present students', presentCount,
+                          dotColor: const Color(0xFF4A9A69)),
+                      const Divider(height: 1, color: Color(0xFFEDF1EE)),
+                      _summaryRow('Absent students', absentCount,
+                          dotColor: const Color(0xFFD1816F)),
+                      const Divider(height: 1, color: Color(0xFFEDF1EE)),
+                      _summaryRow('Total students', totalStudents,
+                          isTotal: true),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 18),
+
+                // OK button closes the dialog
+                SizedBox(
+                  width: double.infinity,
+                  height: 52,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(dialogContext);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF173F2C),
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    child: const Text(
+                      'OK',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // One row of the summary list
+  Widget _summaryRow(String label, int value,
+      {Color? dotColor, bool isTotal = false}) {
+    return Container(
+      height: 52,
+      color: isTotal ? const Color(0xFFF4F8F5) : Colors.white,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        children: [
+          if (dotColor != null) ...[
+            Container(
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(
+                color: dotColor,
+                shape: BoxShape.circle,
+              ),
+            ),
+            const SizedBox(width: 9),
+          ],
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
+              color: isTotal
+                  ? const Color(0xFF163E2C)
+                  : const Color(0xFF627269),
+            ),
+          ),
+          const Spacer(),
+          Text(
+            '$value',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.bold,
+              color: isTotal
+                  ? const Color(0xFF163E2C)
+                  : const Color(0xFF17281F),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+===== validation.dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp()); // Start the Flutter app
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Student Registration',
+      home: const RegistrationPage(), // Show registration screen
+    );
+  }
+}
+
+// StatefulWidget is needed because password visibility
+// and displayed feedback can change.
+class RegistrationPage extends StatefulWidget {
+  const RegistrationPage({super.key});
+
+  @override
+  State<RegistrationPage> createState() => _RegistrationPageState();
+}
+
+class _RegistrationPageState extends State<RegistrationPage> {
+  // Controllers store text entered by the user.
+  final TextEditingController studentIdController =
+      TextEditingController(); // New: stores the Student ID
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController ageController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+
+  bool hidePassword = true; // Password is hidden at first
+
+  // Show a short message at the bottom of the screen.
+  void showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  // Check the input and display a summary.
+  void registerStudent() {
+    String studentId = studentIdController.text.trim();
+    String name = nameController.text.trim();
+    String email = emailController.text.trim();
+    String ageText = ageController.text.trim();
+    String password = passwordController.text;
+
+    // New: Student ID is required.
+    if (studentId.isEmpty) {
+      showMessage('Please enter your Student ID.');
+      return; // Stop when the Student ID is missing
+    }
+
+    // The other four fields must also have a value.
+    if (name.isEmpty ||
+        email.isEmpty ||
+        ageText.isEmpty ||
+        password.trim().isEmpty) {
+      showMessage('Please fill in all fields.');
+      return; // Stop when an input is missing
+    }
+
+    // tryParse returns null for invalid numbers.
+    int? age = int.tryParse(ageText);
+    if (age == null || age <= 0) {
+      showMessage('Please enter a valid age.');
+      return; // Stop when age is invalid
+    }
+
+    // Display submitted details in a popup.
+    // Never display the user's password in the summary.
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Registration Successful'),
+          content: Text(
+            'Student ID: $studentId\n' // New: show the Student ID
+            'Name: $name\n'
+            'Email: $email\n'
+            'Age: $age',
+          ),
+          actions: [
+            TextButton(
+              child: const Text('OK'),
+              onPressed: () {
+                Navigator.pop(dialogContext); // Close popup
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  // Remove all input and reset password visibility.
+  void clearForm() {
+    studentIdController.clear(); // New: clear the Student ID
+    nameController.clear();
+    emailController.clear();
+    ageController.clear();
+    passwordController.clear();
+    setState(() {
+      hidePassword = true; // Hide password again
+    });
+  }
+
+  @override
+  void dispose() {
+    // Release controller resources when page is removed.
+    studentIdController.dispose(); // New: release the Student ID controller
+    nameController.dispose();
+    emailController.dispose();
+    ageController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Student Registration'),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+      ),
+      body: SingleChildScrollView(
+        // Prevent overflow when the keyboard appears.
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'Create Your Profile',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // New input: Student ID
+              TextField(
+                controller: studentIdController,
+                decoration: const InputDecoration(
+                  labelText: 'Student ID',
+                  hintText: 'Enter your student ID',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Student's name
+              TextField(
+                controller: nameController,
+                decoration: const InputDecoration(
+                  labelText: 'Full Name',
+                  hintText: 'Enter your name',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Email address
+              TextField(
+                controller: emailController,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(
+                  labelText: 'Email Address',
+                  hintText: 'Enter your email',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Age
+              TextField(
+                controller: ageController,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Age',
+                  hintText: 'Enter your age',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Password
+              TextField(
+                controller: passwordController,
+                obscureText: hidePassword,
+                decoration: InputDecoration(
+                  labelText: 'Password',
+                  hintText: 'Enter your password',
+                  border: const OutlineInputBorder(),
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      hidePassword ? Icons.visibility : Icons.visibility_off,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        // Switch between hidden and visible.
+                        hidePassword = !hidePassword;
+                      });
+                    },
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              // Place two buttons next to each other.
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      child: const Text('Clear'),
+                      onPressed: clearForm,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ElevatedButton(
+                      child: const Text('Register'),
+                      onPressed: registerStudent,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

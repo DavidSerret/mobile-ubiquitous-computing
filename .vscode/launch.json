@@ -1,0 +1,48 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Act3 (emulador Pixel 8)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/act3.dart",
+            "deviceId": "emulator-5554"
+        },
+        {
+            "name": "Act3 (dentro de VS Code)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/act3.dart",
+            "deviceId": "web-server",
+            "args": ["--web-port", "8080"]
+        },
+        {
+            "name": "Widget (dentro de VS Code)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/widget.dart",
+            "deviceId": "web-server",
+            "args": ["--web-port", "8080"]
+        },
+        {
+            "name": "Layout (dentro de VS Code)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/layout.dart",
+            "deviceId": "web-server",
+            "args": ["--web-port", "8080"]
+        },
+        {
+            "name": "Widget (emulador Pixel 8)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/widget.dart"
+        },
+        {
+            "name": "Layout (emulador Pixel 8)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/layout.dart"
+        }
+    ]
+}
